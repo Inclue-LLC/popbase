@@ -92,13 +92,14 @@ body.world-fs .world {
 .hud-fs { display: inline-flex; align-items: center; gap: 5px; background: var(--theme-btn, var(--primary)); color: var(--theme-btn-ink, var(--primary-ink)); box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
 .hud-fs:hover { background: color-mix(in srgb, var(--theme-btn, var(--primary)) 88%, #000); }
 .hud-fs { position: relative; }
-/* 入店してすぐ、数秒だけ光らせる（光がボタンの上をすっと流れる。2回） */
+/* 入店してすぐ、数秒だけ光らせる（光がボタンの上をすっと流れる。スマホは2回、PC は3回） */
 .hud-fs { overflow: hidden; }
 .hud-fs.is-glow::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .5) 50%, transparent 62%) no-repeat;
   background-size: 250% 100%; animation: fsSheen 1.5s ease-in-out 2;
 }
+@media (min-width: 641px) { .hud-fs.is-glow::before { animation-iteration-count: 3; } } /* PC は3回 */
 @keyframes fsSheen { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } } /* 光の筋が、ボタンの左の外から右の外へ流れる */
 @media (prefers-reduced-motion: reduce) { .hud-fs.is-glow::before { animation: none; } }
 .hud-fs.is-on { background: rgba(255, 255, 255, .9); color: var(--theme-ink, #3a3346); box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
