@@ -144,7 +144,7 @@ async function loadState() {
 function fillDefaults(ev) {
   let filled = false;
   for (const f of E.FIELDS.filter((x) => x.defaultValue)) {
-    const v = f.key === 'return_text' ? E.returnTextOf(ev[f.key]) : (String(ev[f.key] ?? '').trim() ? ev[f.key] : f.defaultValue);
+    const v = f.key === 'return_text' ? E.returnTextOf(ev[f.key]) : f.key === 'payment_text' ? E.paymentTextOf(ev[f.key]) : (String(ev[f.key] ?? '').trim() ? ev[f.key] : f.defaultValue);
     if (v !== ev[f.key]) { ev[f.key] = v; filled = true; }
   }
   return filled;
@@ -1463,8 +1463,8 @@ const LEGAL_SITE_TEMPLATE = [
   '販売URL：https://popbase.jp',
   '販売価格：各商品ページに記載（税込）',
   '商品代金以外の必要料金：送料（各イベントのご案内に記載）、コンビニ決済・銀行振込の手数料',
-  'お支払い方法：クレジットカード、コンビニ決済、銀行振込など（ご注文時の決済画面にてご確認ください）',
-  'お支払い時期：クレジットカードはご注文時、コンビニ決済・銀行振込はご注文後の期限内',
+  'お支払い方法：クレジットカード、PayPay、メルペイ、コンビニ決済、銀行振込など（ご注文時の決済画面にてご確認ください）',
+  'お支払い時期：クレジットカード・スマホ決済（PayPay・メルペイ）はご注文時、コンビニ決済・銀行振込はご注文後の期限内',
   '商品の引き渡し時期：各イベントのご案内「発送について」に記載',
   '返品・交換について：お客様のご都合による返品・交換はお受けしていません。不良品やお届け間違いは交換いたします',
   '販売形態：委託販売（商品は各出店者から直接発送されます）',

@@ -101,7 +101,10 @@
   // 購入特典があるか。「なし／あり」を選ぶ前の設定は、特典の名前が入っていれば「あり」
   const NOVELTY_THRESHOLD = 3000;
   // 返品・交換について：管理画面の記入欄に最初から入れておく文（空欄のときも、お店にはこの文を出す）
-  const PAYMENT_TEXT = 'クレジットカード（Visa、Mastercard、American Express）、Apple Pay、Google Pay、PayPal、コンビニ決済、銀行振込をご利用いただけます。\n\nコンビニ決済は、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキに対応しています。\n\n※ご利用可能な決済方法は、ご注文時の決済画面にてご確認ください。\n※コンビニ決済・銀行振込には、別途手数料が発生する場合があります。';
+  const PAYMENT_TEXT = 'クレジットカード（Visa、Mastercard、American Express）、Apple Pay、Google Pay、PayPal、PayPay、メルペイ、コンビニ決済、銀行振込をご利用いただけます。\n\nコンビニ決済は、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキに対応しています。\n\n※ご利用可能な決済方法は、ご注文時の決済画面にてご確認ください。\n※コンビニ決済・銀行振込には、別途手数料が発生する場合があります。';
+  // 前の初期の文（PayPay・メルペイを追加する前）。そのまま保存されているイベントは、新しい初期の文で表示する
+  const OLD_PAYMENT_TEXTS = ['クレジットカード（Visa、Mastercard、American Express）、Apple Pay、Google Pay、PayPal、コンビニ決済、銀行振込をご利用いただけます。\n\nコンビニ決済は、ファミリーマート、ローソン、ミニストップ、デイリーヤマザキに対応しています。\n\n※ご利用可能な決済方法は、ご注文時の決済画面にてご確認ください。\n※コンビニ決済・銀行振込には、別途手数料が発生する場合があります。'];
+  const paymentTextOf = (v) => { const s = String(v ?? '').replace(/\r\n/g, '\n'); return !s.trim() || OLD_PAYMENT_TEXTS.includes(s.trim()) ? PAYMENT_TEXT : s; };
   const RETURN_TEXT = 'POP BASEの商品は期間・数量限定のため、お客様のご都合による返品・交換・キャンセルはお受けしていません。\n不良品やお届け間違いは、至急、交換をさせていただきます。\n\nただし、在庫切れ等の理由により、交換商品をご用意できない場合はご返品にて承りいたします。';
   // 前の初期の文（そのまま保存されているイベントは、新しい初期の文で表示する）
   const OLD_RETURN_TEXTS = ['POP BASEの商品は期間・数量限定のため、お客様のご都合による返品・交換・キャンセルはお受けしていません。不良品やお届け間違いは、至急、交換をさせていただきます。\nただし、在庫切れ等の理由により、交換商品をご用意できない場合はご返品にて承りいたします。'];
@@ -324,7 +327,7 @@
     S.shippingText = has(f, 'shipping_text') ? String(f.shipping_text) : '';
     S.freeShippingThreshold = has(f, 'free_shipping_threshold') ? Number(f.free_shipping_threshold) : 0; // 空欄なら送料無料なし
     S.shippingNote = has(f, 'shipping_note') ? String(f.shipping_note) : '';
-    S.paymentText = has(f, 'payment_text') && String(f.payment_text).trim() ? String(f.payment_text) : PAYMENT_TEXT;
+    S.paymentText = paymentTextOf(f.payment_text);
     S.returnText = returnTextOf(f.return_text);
     S.legalNotice = has(f, 'legal_notice') ? String(f.legal_notice).trim() : ''; // 特定商取引法に基づく表記（出店者・発送元）
     S.capacity = [10, 20, 30, 40, 50].includes(Number(f.capacity)) ? Number(f.capacity) : 50; // 店内の上限人数（ご案内の「混雑時の入店」）
@@ -526,5 +529,5 @@
   // 出品者が変えられない項目（server/admin/fields.js の SELLER_LOCKED と同じ）
   const SELLER_LOCKED = ['open_at', 'close_at', 'daily_open', 'daily_close', 'capacity', 'collection',
     'shipping_text', 'shipping_note', 'free_shipping_threshold', 'payment_text', 'return_text', 'legal_kind', 'legal_notice', 'novelty', 'novelty_name', 'novelty_threshold'];
-  window.HaneulEvent = { SELLER_LOCKED, placeLimit, CARD_PRESETS, avatarCharacters, castOf, applyCast, MAX_CAST, noveltyOn, NOVELTY_THRESHOLD, missingRequired, returnTextOf, textUnits, clampUnits, FIELDS, FONTS, applyFont, applyCharacters, applyAvatars, findAvatar, fontReady, IMAGE_KEYS, ROWS, SLOTS, TABLE_SLOTS, applyEvent, applyLayout, normalize, autoLayout, flatten, imageUrl, original };
+  window.HaneulEvent = { SELLER_LOCKED, placeLimit, CARD_PRESETS, avatarCharacters, castOf, applyCast, MAX_CAST, noveltyOn, NOVELTY_THRESHOLD, missingRequired, returnTextOf, paymentTextOf, textUnits, clampUnits, FIELDS, FONTS, applyFont, applyCharacters, applyAvatars, findAvatar, fontReady, IMAGE_KEYS, ROWS, SLOTS, TABLE_SLOTS, applyEvent, applyLayout, normalize, autoLayout, flatten, imageUrl, original };
 })();
