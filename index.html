@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="images/popbase-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="images/popbase-mark.svg?v=2" type="image/svg+xml">
   <meta name="theme-color" content="#f7c9d8">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/world.css">
@@ -20,7 +20,7 @@
     <div class="entrance-inner">
       <!-- イベントが何も予定されていないときの画面（ブランド・イベントに関係のない、POP BASE だけの画面） -->
       <div class="entrance-idle" id="entIdle" hidden>
-        <img src="images/popbase-mark.svg" alt="" width="96" height="103">
+        <img src="images/popbase-mark.svg?v=2" alt="" width="96" height="103">
         <p class="ei-name">POP BASE</p>
         <p class="ei-tag">オンラインポップアップショップ</p>
         <p class="ei-text">次のポップアップを準備中です。<br>オープンまで、もうしばらくお待ちください。</p>
@@ -28,7 +28,7 @@
         <nav class="ei-links" id="entIdleLinks" aria-label="出品のご案内・お問い合わせ"><a href="/about" target="_blank" rel="noopener">出品のご案内</a><a href="#contact" data-contact>お問い合わせ</a></nav>
       </div>
       <div class="entrance-brand" id="entBrand">
-        <img src="images/popbase-mark.svg" alt="" width="72" height="77">
+        <img src="images/popbase-mark.svg?v=2" alt="" width="72" height="77">
         <p class="entrance-kicker" id="entKicker"></p>
       </div>
       <h1 class="logo-big"><img class="entrance-logo" id="entLogo" alt="" hidden><span id="entHeading"></span></h1>
@@ -85,7 +85,7 @@
   </div>
 
   <header class="site-header">
-    <a class="logo" href="#top" aria-label="トップへ"><img class="logo-mark" src="images/popbase-mark.svg" alt="" width="30" height="32"><span data-bind="title"></span><small data-bind="tagline"></small></a>
+    <a class="logo" href="#top" aria-label="トップへ"><img class="logo-mark" src="images/popbase-mark.svg?v=2" alt="" width="30" height="32"><span data-bind="title"></span><small data-bind="tagline"></small></a>
     <button class="cart-btn" id="cartBtn" aria-label="カートを開く">
       <!-- ショッピングカート（台車）のアイコン。絵の部分がちょうど真ん中に来るよう、表示範囲（viewBox）を絵に合わせている --><svg viewBox="0.5 1.55 22 22" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
       <span class="cart-count" id="cartCount">0</span>
