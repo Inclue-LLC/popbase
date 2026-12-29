@@ -77,7 +77,7 @@ function legalPage({ sellerText = '', brand = '' } = {}) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>特定商取引法に基づく表記 | POP BASE</title>
   <meta name="description" content="POP BASE（オンラインポップアップショップ）の特定商取引法に基づく表記です。">
-  <link rel="icon" href="/images/popbase-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/popbase-mark.svg?v=2" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
@@ -85,7 +85,7 @@ function legalPage({ sellerText = '', brand = '' } = {}) {
 </head>
 <body class="legal-page">
   <header class="site-header">
-    <a class="logo" href="/" aria-label="POP BASE のトップへ"><img class="logo-mark" src="/images/popbase-mark.svg" alt="" width="30" height="32"><span>POP BASE</span><small>オンラインポップアップショップ</small></a>
+    <a class="logo" href="/" aria-label="POP BASE のトップへ"><img class="logo-mark" src="/images/popbase-mark.svg?v=2" alt="" width="30" height="32"><span>POP BASE</span><small>オンラインポップアップショップ</small></a>
   </header>
   <main class="legal-main">
     <h1>特定商取引法に基づく表記</h1>
